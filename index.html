@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haotao Zhu</title>
+<meta name="claude:search" content="A personal academic homepage for a researcher working on high-speed quantum key distribution. It has a short bio, research topics, publications, news and contact sections, with an English and Chinese toggle. White page with black type and a red laser-pulse illustration of polarization-encoded light pulses travelling along a fiber.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#111,#eee);--red:#e4002b;--grey:light-dark(#efefef,#1c1c1c);--ph:light-dark(#9a9a9a,#6b6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{border-bottom:4px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav .w{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-stretch:112%;font-weight:800;margin-right:auto}
+nav a{text-decoration:none;font-size:15px}
+.lang{display:flex;border:2px solid var(--line)}
+.lang button{font:inherit;font-size:14px;background:none;color:var(--ink);border:0;min-height:40px;min-width:44px;padding:0 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+header .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,72px)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(40px,6vw,52px);line-height:1.05;margin:0 0 6px}
+.sub{font-size:20px;margin:0 0 18px}
+.ph{color:var(--ph)}
+.lead{max-width:34em}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);text-decoration:none;font-size:15px}
+.links a.ph{border-style:dashed}
+svg.hero{width:100%;height:auto;display:block}
+section{border-top:4px solid var(--line)}
+section .w{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(16px,4vw,56px);padding-block:clamp(32px,5vw,56px)}
+h2{font-stretch:112%;font-weight:800;font-size:32px;line-height:1.05;margin:0}
+h3{font-size:19px;margin:0 0 4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.cards div{border-top:2px solid var(--line);padding-top:12px}
+.cards span{display:block;font-stretch:112%;font-weight:800;font-size:44px;line-height:1;color:var(--red);margin-bottom:8px}
+ol.pubs{margin:0;padding:0;list-style:none;counter-reset:p}
+ol.pubs li{display:grid;grid-template-columns:3em minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--grey)}
+ol.pubs li::before{counter-increment:p;content:"[" counter(p) "]";color:var(--mute)}
+ul.news{margin:0;padding:0;list-style:none}
+ul.news li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--grey)}
+ul.news time{font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+footer{background:var(--ink);color:var(--bg);padding:28px 0;font-size:14px}
+html.zh [lang=en],html:not(.zh) [lang=zh]{display:none}
+@media(max-width:760px){header .w,section .w{grid-template-columns:minmax(0,1fr)}nav .w a.nl{display:none}}
+@media(prefers-reduced-motion:reduce){svg.hero *{animation:none!important}}
+.pulse{animation:run 4s linear infinite}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(120px)}}
+</style>
+</head>
+<body>
+<nav><div class="w">
+<b>Haotao Zhu</b>
+<a class="nl" href="#research"><span lang="en">Research</span><span lang="zh">研究</span></a>
+<a class="nl" href="#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a>
+<a class="nl" href="#news"><span lang="en">News</span><span lang="zh">动态</span></a>
+<a class="nl" href="#contact"><span lang="en">Contact</span><span lang="zh">联系</span></a>
+<div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
+</div></nav>
+
+<header><div class="w">
+<div>
+<h1><span lang="en">Haotao Zhu</span><span lang="zh">Haotao Zhu <span class="ph">（中文名）</span></span></h1>
+<p class="sub ph"><span lang="en">Position · Group · Institution</span><span lang="zh">职位 · 课题组 · 单位</span></p>
+<p class="lead"><span lang="en">I build fast, stable quantum key distribution systems. My current work is a 10 GHz polarization-encoded decoy-state BB84 transmitter: generating and shaping picosecond pulses, locking modulator bias points, and keeping polarization aligned so the error rate stays low enough to distill secret keys.</span><span lang="zh">我做高速、稳定的量子密钥分发系统。目前在搭建 10 GHz 偏振编码诱骗态 BB84 发射端：皮秒脉冲的产生与整形、调制器偏置点锁定，以及偏振对准与补偿，让误码率低到足以成码。</span></p>
+<ul class="links">
+<li><a class="ph" href="#contact">Email</a></li>
+<li><a class="ph" href="#">Google Scholar</a></li>
+<li><a class="ph" href="#">ORCID</a></li>
+<li><a class="ph" href="#">GitHub</a></li>
+<li><a class="ph" href="#">CV (PDF)</a></li>
+</ul>
+</div>
+<svg class="hero" viewBox="0 0 640 420" role="img" aria-label="Light pulses on a fiber carrying H, V, D and A polarization states">
+<rect x="0" y="0" width="640" height="420" fill="var(--grey)"/>
+<g stroke="var(--ink)" stroke-width="1" opacity=".18">
+<path d="M0 70H640M0 140H640M0 210H640M0 280H640M0 350H640M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420"/>
+</g>
+<path d="M-10 210 C120 210 160 210 650 210" stroke="var(--ink)" stroke-width="10" fill="none" opacity=".9"/>
+<path d="M-10 210 C120 210 160 210 650 210" stroke="var(--bg)" stroke-width="4" fill="none"/>
+<g class="pulse">
+<g fill="var(--red)">
+<path d="M-140 210 q20 -150 40 0 z"/><path d="M-20 210 q20 -150 40 0 z"/><path d="M100 210 q20 -150 40 0 z"/><path d="M220 210 q20 -150 40 0 z"/><path d="M340 210 q20 -150 40 0 z"/><path d="M460 210 q20 -150 40 0 z"/><path d="M580 210 q20 -150 40 0 z"/>
+</g>
+<g stroke="var(--ink)" stroke-width="5" stroke-linecap="round">
+<path d="M-140 275 h40"/><path d="M-20 255 v40"/><path d="M100 295 l40 -40"/><path d="M220 255 l40 40"/><path d="M340 275 h40"/><path d="M460 255 v40"/><path d="M580 295 l40 -40"/>
+</g>
+<g font-family="Archivo" font-weight="800" font-size="20" fill="var(--ink)" text-anchor="middle">
+<text x="-120" y="330">H</text><text x="0" y="330">V</text><text x="120" y="330">D</text><text x="240" y="330">A</text><text x="360" y="330">H</text><text x="480" y="330">V</text><text x="600" y="330">D</text>
+</g>
+</g>
+<g font-family="Archivo" fill="var(--ink)">
+<text x="24" y="44" font-size="15">100 ps</text>
+<path d="M24 54h120" stroke="var(--ink)" stroke-width="2"/>
+<text x="616" y="396" font-size="15" text-anchor="end">10 GHz · BB84 · decoy state</text>
+</g>
+</svg>
+</div></header>
+
+<section id="research"><div class="w">
+<h2><span lang="en">Research</span><span lang="zh">研究方向</span></h2>
+<div class="cards">
+<div><span>10 GHz</span><h3 lang="en">High-speed QKD transmitter</h3><h3 lang="zh">高速 QKD 发射端</h3><p lang="en">Polarization-encoded BB84 with signal, decoy and vacuum intensities, driven by a 60 GSa/s arbitrary waveform generator.</p><p lang="zh">偏振编码 BB84，信号、诱骗、真空三种强度，由 60 GSa/s 任意波形发生器驱动。</p></div>
+<div><span>Bias</span><h3 lang="en">Modulator bias control</h3><h3 lang="zh">调制器偏置控制</h3><p lang="en">Red Pitaya based monitoring and hold of intensity-modulator working points, tuned by decoy ratio and vacuum ratio.</p><p lang="zh">基于 Red Pitaya 的强度调制器工作点监测与保持，以诱骗比、真空比为判据。</p></div>
+<div><span>Pol</span><h3 lang="en">Polarization alignment</h3><h3 lang="zh">偏振对准与补偿</h3><p lang="en">Motorized polarization controllers and DGD compensation to keep both bases below target error rates.</p><p lang="zh">电动偏振控制器与 DGD 补偿，让 Z、X 两个基的误码同时达标。</p></div>
+</div>
+</div></section>
+
+<section id="publications"><div class="w">
+<h2><span lang="en">Publications</span><span lang="zh">论文</span></h2>
+<div>
+<ol class="pubs">
+<li class="ph">Author list. Title of the paper. Journal, volume, pages (year).</li>
+<li class="ph">Author list. Title of the paper. Conference (year).</li>
+</ol>
+<p class="note"><span lang="en">Grey text is a placeholder to be replaced with real details.</span><span lang="zh">灰色文字是占位，待替换为真实信息。</span></p>
+</div>
+</div></section>
+
+<section id="news"><div class="w">
+<h2><span lang="en">News</span><span lang="zh">动态</span></h2>
+<ul class="news">
+<li><time>2026-12</time><span lang="en">Characterising the 10 GHz polarization-encoded transmitter: bias points, decoy ratio and error floor.</span><span lang="zh">10 GHz 偏振编码发射端表征：偏置点、诱骗比与误码底噪。</span></li>
+<li class="ph"><time>YYYY-MM</time><span lang="en">Add your next item here.</span><span lang="zh">在这里添加下一条动态。</span></li>
+</ul>
+</div></section>
+
+<section id="contact"><div class="w">
+<h2><span lang="en">Contact</span><span lang="zh">联系</span></h2>
+<div>
+<p class="ph"><span lang="en">Email: name@institution.edu</span><span lang="zh">邮箱：name@institution.edu</span></p>
+<p class="ph"><span lang="en">Office address · Institution</span><span lang="zh">办公地址 · 单位</span></p>
+</div>
+</div></section>
+
+<footer><div class="w">© 2026 Haotao Zhu</div></footer>
+
+<script>
+{
+const r=document.documentElement,en=document.getElementById('b-en'),zh=document.getElementById('b-zh');
+const set=z=>{r.classList.toggle('zh',z);r.lang=z?'zh-CN':'en';en.setAttribute('aria-pressed',!z);zh.setAttribute('aria-pressed',z);try{localStorage.setItem('lang',z?'zh':'en')}catch(e){}};
+en.addEventListener('click',()=>set(false));zh.addEventListener('click',()=>set(true));
+let s=null;try{s=localStorage.getItem('lang')}catch(e){}
+set(s==='zh');
+}
+</script>
+</body>
+</html>
