@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Haotao Zhu</title>
-<meta name="claude:search" content="A personal academic homepage for a researcher working on high-speed quantum key distribution. It has a short bio, research topics, publications, news and contact sections, with an English and Chinese toggle. White page with black type and a red laser-pulse illustration of polarization-encoded light pulses travelling along a fiber.">
+<title>Haotao Zhu 朱浩滔</title>
+<meta name="claude:search" content="Personal academic homepage of a quantum communication experimentalist: bio, research topics, key results, publications, education, news and contact, with an English and Chinese toggle. White page with black type and a red illustration of two senders linked by long fibers to a central measurement node.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#111,#eee);--red:#e4002b;--grey:light-dark(#efefef,#1c1c1c);--ph:light-dark(#9a9a9a,#6b6b6b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#111,#eee);--red:#e4002b;--grey:light-dark(#efefef,#1c1c1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
@@ -25,122 +25,160 @@ nav a{text-decoration:none;font-size:15px}
 .lang button{font:inherit;font-size:14px;background:none;color:var(--ink);border:0;min-height:40px;min-width:44px;padding:0 10px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 header .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(32px,6vw,72px)}
-h1{font-stretch:112%;font-weight:800;font-size:clamp(40px,6vw,52px);line-height:1.05;margin:0 0 6px}
-.sub{font-size:20px;margin:0 0 18px}
-.ph{color:var(--ph)}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(40px,6vw,52px);line-height:1.05;margin:0 0 8px}
+h1 small{font-size:.55em;font-weight:700;margin-left:.3em}
+.sub{font-size:19px;margin:0 0 18px}
 .lead{max-width:34em}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);text-decoration:none;font-size:15px}
-.links a.ph{border-style:dashed}
 svg.hero{width:100%;height:auto;display:block}
+.stats{background:var(--ink);color:var(--bg)}
+.stats .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;padding-block:32px}
+.stats b{display:block;font-stretch:112%;font-weight:800;font-size:44px;line-height:1;color:var(--red)}
+.stats span{font-size:15px}
 section{border-top:4px solid var(--line)}
+.stats+section{border-top:0}
 section .w{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(16px,4vw,56px);padding-block:clamp(32px,5vw,56px)}
 h2{font-stretch:112%;font-weight:800;font-size:32px;line-height:1.05;margin:0}
 h3{font-size:19px;margin:0 0 4px}
+h4{font-size:15px;margin:24px 0 4px;color:var(--mute);font-weight:700}
+h4:first-child{margin-top:0}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
 .cards div{border-top:2px solid var(--line);padding-top:12px}
-.cards span{display:block;font-stretch:112%;font-weight:800;font-size:44px;line-height:1;color:var(--red);margin-bottom:8px}
-ol.pubs{margin:0;padding:0;list-style:none;counter-reset:p}
-ol.pubs li{display:grid;grid-template-columns:3em minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--grey)}
-ol.pubs li::before{counter-increment:p;content:"[" counter(p) "]";color:var(--mute)}
-ul.news{margin:0;padding:0;list-style:none}
-ul.news li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--grey)}
-ul.news time{font-weight:700}
-.note{font-size:13px;color:var(--mute);margin-top:16px}
+.cards p{margin:0}
+ol.pubs{margin:0;padding:0;list-style:none}
+ol.pubs li{display:grid;grid-template-columns:2.6em minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--grey);font-size:16px}
+ol.pubs li::before{content:attr(data-n);color:var(--mute)}
+ol.pubs u{font-weight:700;text-decoration-color:var(--red)}
+ol.pubs i{font-style:italic}
+.tag{display:inline-block;font-size:13px;padding:0 6px;margin-left:6px;background:var(--red);color:#fff}
+ul.tl{margin:0;padding:0;list-style:none}
+ul.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--grey)}
+ul.tl time{font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
 footer{background:var(--ink);color:var(--bg);padding:28px 0;font-size:14px}
 html.zh [lang=en],html:not(.zh) [lang=zh]{display:none}
-@media(max-width:760px){header .w,section .w{grid-template-columns:minmax(0,1fr)}nav .w a.nl{display:none}}
+@media(max-width:760px){header .w,section .w{grid-template-columns:minmax(0,1fr)}nav .w a.nl{display:none}ul.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
+.pulse{animation:run 3s linear infinite}
+.pulse.b{animation-name:runb}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(80px)}}
+@keyframes runb{from{transform:translateX(0)}to{transform:translateX(-80px)}}
 @media(prefers-reduced-motion:reduce){svg.hero *{animation:none!important}}
-.pulse{animation:run 4s linear infinite}
-@keyframes run{from{transform:translateX(0)}to{transform:translateX(120px)}}
 </style>
 </head>
 <body>
 <nav><div class="w">
-<b>Haotao Zhu</b>
+<b><span lang="en">Haotao Zhu</span><span lang="zh">朱浩滔</span></b>
 <a class="nl" href="#research"><span lang="en">Research</span><span lang="zh">研究</span></a>
 <a class="nl" href="#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a>
-<a class="nl" href="#news"><span lang="en">News</span><span lang="zh">动态</span></a>
+<a class="nl" href="#cv"><span lang="en">CV</span><span lang="zh">经历</span></a>
 <a class="nl" href="#contact"><span lang="en">Contact</span><span lang="zh">联系</span></a>
 <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div>
 </div></nav>
 
 <header><div class="w">
 <div>
-<h1><span lang="en">Haotao Zhu</span><span lang="zh">Haotao Zhu <span class="ph">（中文名）</span></span></h1>
-<p class="sub ph"><span lang="en">Position · Group · Institution</span><span lang="zh">职位 · 课题组 · 单位</span></p>
-<p class="lead"><span lang="en">I build fast, stable quantum key distribution systems. My current work is a 10 GHz polarization-encoded decoy-state BB84 transmitter: generating and shaping picosecond pulses, locking modulator bias points, and keeping polarization aligned so the error rate stays low enough to distill secret keys.</span><span lang="zh">我做高速、稳定的量子密钥分发系统。目前在搭建 10 GHz 偏振编码诱骗态 BB84 发射端：皮秒脉冲的产生与整形、调制器偏置点锁定，以及偏振对准与补偿，让误码率低到足以成码。</span></p>
+<h1>Haotao Zhu<small>朱浩滔</small></h1>
+<p class="sub"><span lang="en">Research Fellow · Nanyang Technological University, Singapore</span><span lang="zh">博士后研究员 · 新加坡南洋理工大学</span></p>
+<p class="lead"><span lang="en">I am an experimental physicist working on quantum key distribution and quantum communication networks. My work focuses on long-distance, multi-user quantum communication without global phase locking: the first experimental realization of mode-pairing QKD, its intercity field test, frequency-matching QKD, and quantum cryptographic conferencing. PhD in quantum information physics from the University of Science and Technology of China.</span><span lang="zh">我从事量子密钥分发与量子通信网络的实验研究，聚焦无需全局锁相的远距离、多用户量子通信，工作包括模式配对量子密钥分发的首次实验实现与城际光纤现场验证、频率匹配量子密钥分发，以及多用户量子密码会议。中国科学技术大学量子信息物理博士。</span></p>
 <ul class="links">
-<li><a class="ph" href="#contact">Email</a></li>
-<li><a class="ph" href="#">Google Scholar</a></li>
-<li><a class="ph" href="#">ORCID</a></li>
-<li><a class="ph" href="#">GitHub</a></li>
-<li><a class="ph" href="#">CV (PDF)</a></li>
+<li><a href="#publications"><span lang="en">Publications</span><span lang="zh">论文列表</span></a></li>
+<li><a href="#contact"><span lang="en">Contact</span><span lang="zh">联系方式</span></a></li>
 </ul>
 </div>
-<svg class="hero" viewBox="0 0 640 420" role="img" aria-label="Light pulses on a fiber carrying H, V, D and A polarization states">
-<rect x="0" y="0" width="640" height="420" fill="var(--grey)"/>
-<g stroke="var(--ink)" stroke-width="1" opacity=".18">
-<path d="M0 70H640M0 140H640M0 210H640M0 280H640M0 350H640M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420"/>
+<svg class="hero" viewBox="0 0 640 420" role="img" aria-label="Two senders, Alice and Bob, send pulses over long fibers to a central measurement node Charlie">
+<rect width="640" height="420" fill="var(--grey)"/>
+<g stroke="var(--ink)" stroke-width="1" opacity=".15"><path d="M0 70H640M0 140H640M0 210H640M0 280H640M0 350H640M80 0V420M160 0V420M240 0V420M320 0V420M400 0V420M480 0V420M560 0V420"/></g>
+<path d="M80 250 C160 250 180 160 320 160 C460 160 480 250 560 250" stroke="var(--ink)" stroke-width="10" fill="none"/>
+<path d="M80 250 C160 250 180 160 320 160 C460 160 480 250 560 250" stroke="var(--bg)" stroke-width="4" fill="none"/>
+<clipPath id="cl"><rect x="96" y="60" width="200" height="200"/></clipPath>
+<clipPath id="cr"><rect x="344" y="60" width="200" height="200"/></clipPath>
+<g clip-path="url(#cl)"><g class="pulse" fill="var(--red)">
+<circle cx="60" cy="0" r="0"/>
+<path d="M60 245 q12 -70 24 0z"/><path d="M140 225 q12 -70 24 0z"/><path d="M220 185 q12 -70 24 0z"/><path d="M300 165 q12 -70 24 0z"/>
+</g></g>
+<g clip-path="url(#cr)"><g class="pulse b" fill="var(--red)">
+<path d="M556 245 q12 -70 24 0z"/><path d="M476 225 q12 -70 24 0z"/><path d="M396 185 q12 -70 24 0z"/><path d="M316 165 q12 -70 24 0z"/>
+</g></g>
+<rect x="290" y="135" width="60" height="50" fill="var(--ink)"/>
+<path d="M300 175 L340 145 M300 145 L340 175" stroke="var(--bg)" stroke-width="3"/>
+<rect x="40" y="225" width="56" height="50" fill="var(--red)"/>
+<rect x="544" y="225" width="56" height="50" fill="var(--red)"/>
+<g font-family="Archivo" font-weight="800" fill="var(--ink)" text-anchor="middle" font-size="20">
+<text x="68" y="305">Alice</text><text x="572" y="305">Bob</text><text x="320" y="118">Charlie</text>
 </g>
-<path d="M-10 210 C120 210 160 210 650 210" stroke="var(--ink)" stroke-width="10" fill="none" opacity=".9"/>
-<path d="M-10 210 C120 210 160 210 650 210" stroke="var(--bg)" stroke-width="4" fill="none"/>
-<g class="pulse">
-<g fill="var(--red)">
-<path d="M-140 210 q20 -150 40 0 z"/><path d="M-20 210 q20 -150 40 0 z"/><path d="M100 210 q20 -150 40 0 z"/><path d="M220 210 q20 -150 40 0 z"/><path d="M340 210 q20 -150 40 0 z"/><path d="M460 210 q20 -150 40 0 z"/><path d="M580 210 q20 -150 40 0 z"/>
-</g>
-<g stroke="var(--ink)" stroke-width="5" stroke-linecap="round">
-<path d="M-140 275 h40"/><path d="M-20 255 v40"/><path d="M100 295 l40 -40"/><path d="M220 255 l40 40"/><path d="M340 275 h40"/><path d="M460 255 v40"/><path d="M580 295 l40 -40"/>
-</g>
-<g font-family="Archivo" font-weight="800" font-size="20" fill="var(--ink)" text-anchor="middle">
-<text x="-120" y="330">H</text><text x="0" y="330">V</text><text x="120" y="330">D</text><text x="240" y="330">A</text><text x="360" y="330">H</text><text x="480" y="330">V</text><text x="600" y="330">D</text>
-</g>
-</g>
-<g font-family="Archivo" fill="var(--ink)">
-<text x="24" y="44" font-size="15">100 ps</text>
-<path d="M24 54h120" stroke="var(--ink)" stroke-width="2"/>
-<text x="616" y="396" font-size="15" text-anchor="end">10 GHz · BB84 · decoy state</text>
+<g font-family="Archivo" fill="var(--ink)" font-size="15" text-anchor="middle">
+<text x="320" y="214">interference · no global phase locking</text>
+<text x="190" y="290">fiber</text><text x="450" y="290">fiber</text>
+<text x="320" y="390" font-weight="700" font-size="17">304 km commercial fiber · 407 km ultra-low-loss fiber</text>
 </g>
 </svg>
 </div></header>
 
+<div class="stats"><div class="w">
+<div><b>407 km</b><span lang="en">mode-pairing QKD over ultra-low-loss fiber</span><span lang="zh">超低损耗光纤上的模式配对 QKD</span></div>
+<div><b>10³×</b><span lang="en">key-rate gain without global phase locking</span><span lang="zh">无需全局锁相，成码率提升三个数量级</span></div>
+<div><b>296.8 km</b><span lang="en">frequency-matching QKD beyond the linear rate bound</span><span lang="zh">频率匹配 QKD 突破线性码率界限</span></div>
+<div><b>1.2 kbps</b><span lang="en">intercity field test over 195.85 km</span><span lang="zh">195.85 km 城际现场测试成码率</span></div>
+</div></div>
+
 <section id="research"><div class="w">
 <h2><span lang="en">Research</span><span lang="zh">研究方向</span></h2>
 <div class="cards">
-<div><span>10 GHz</span><h3 lang="en">High-speed QKD transmitter</h3><h3 lang="zh">高速 QKD 发射端</h3><p lang="en">Polarization-encoded BB84 with signal, decoy and vacuum intensities, driven by a 60 GSa/s arbitrary waveform generator.</p><p lang="zh">偏振编码 BB84，信号、诱骗、真空三种强度，由 60 GSa/s 任意波形发生器驱动。</p></div>
-<div><span>Bias</span><h3 lang="en">Modulator bias control</h3><h3 lang="zh">调制器偏置控制</h3><p lang="en">Red Pitaya based monitoring and hold of intensity-modulator working points, tuned by decoy ratio and vacuum ratio.</p><p lang="zh">基于 Red Pitaya 的强度调制器工作点监测与保持，以诱骗比、真空比为判据。</p></div>
-<div><span>Pol</span><h3 lang="en">Polarization alignment</h3><h3 lang="zh">偏振对准与补偿</h3><p lang="en">Motorized polarization controllers and DGD compensation to keep both bases below target error rates.</p><p lang="zh">电动偏振控制器与 DGD 补偿，让 Z、X 两个基的误码同时达标。</p></div>
+<div><h3 lang="en">Mode-pairing QKD</h3><h3 lang="zh">模式配对量子密钥分发</h3><p lang="en">Measurement-device-independent QKD that pairs detection events after the fact, removing the need for global phase locking while beating the repeaterless rate bound.</p><p lang="zh">事后配对探测事件的测量设备无关 QKD，无需全局锁相即可突破无中继码率界限。</p></div>
+<div><h3 lang="en">Frequency matching</h3><h3 lang="zh">频率匹配</h3><p lang="en">Laser frequency matching with classical photodetection, enabling independent lasers for long-distance interference-based QKD.</p><p lang="zh">基于经典光电探测的激光频率匹配，让独立激光器也能用于远距离干涉型 QKD。</p></div>
+<div><h3 lang="en">Multi-user networks</h3><h3 lang="zh">多用户量子网络</h3><p lang="en">Quantum cryptographic conferencing, wavelength-multiplexed twin-field networks and cross-wavelength quantum interference.</p><p lang="zh">量子密码会议、波分复用双场 QKD 网络以及跨波长量子干涉。</p></div>
+<div><h3 lang="en">Field deployment</h3><h3 lang="zh">现场组网</h3><p lang="en">Intercity fiber tests of mode-pairing and twin-field QKD on deployed commercial links.</p><p lang="zh">模式配对与双场 QKD 在商用光纤链路上的城际现场实验。</p></div>
 </div>
 </div></section>
 
 <section id="publications"><div class="w">
 <h2><span lang="en">Publications</span><span lang="zh">论文</span></h2>
 <div>
+<h4><span lang="en">First and co-first author</span><span lang="zh">第一作者及共同第一作者</span></h4>
 <ol class="pubs">
-<li class="ph">Author list. Title of the paper. Journal, volume, pages (year).</li>
-<li class="ph">Author list. Title of the paper. Conference (year).</li>
+<li data-n="1"><span><u>Zhu H.</u>, Li Z., Zhao S., Lyu X., Ru S., Huang Y., Xu Z., Qu R., Gao W. Experimental demonstration of asynchronous measurement-device-independent quantum cryptographic conferencing. <i>Physical Review Letters</i> 137, 110802 (2026).</span></li>
+<li data-n="2"><span><u>Zhu H.-T.</u>, Huang Y., Rasmita A., Ding C., Cai X., Zhang H., Ma X., Gao W. Frequency-matching quantum key distribution. <i>Physical Review Applied</i> 25, 034043 (2026).</span></li>
+<li data-n="3"><span>Zhang H.#, <u>Zhu H.</u>#, He R., Zhang Y., Ding C., Hanzo L., Gao W. Towards global quantum key distribution. <i>Nature Reviews Electrical Engineering</i> 2, 806–818 (2025).</span></li>
+<li data-n="4"><span><u>Zhu H.-T.</u>, Huang Y., Pan W.-X., Zhou C.-W., Tang J., He H., Cheng M., Jin X., Zou M., Tang S., Ma X., Chen T.-Y., Pan J.-W. Field test of mode-pairing quantum key distribution. <i>Optica</i> 11, 883 (2024).</span></li>
+<li data-n="5"><span><u>Zhu H.-T.</u>, Huang Y., Liu H., Zeng P., Zou M., Dai Y., Tang S., Li H., You L., Wang Z., Chen Y.-A., Ma X., Chen T.-Y., Pan J.-W. Experimental mode-pairing measurement-device-independent quantum key distribution without global phase locking. <i>Physical Review Letters</i> 130, 030801 (2023).</span></li>
+<li data-n="6"><span><u>Zhu H.</u>#, Zhou X.#, Lyu X., Wang H., Qu R., Wang Q., Gao W. Fully connected wavelength-multiplexed twin-field quantum key distribution network. <span class="tag" lang="en">under review</span><span class="tag" lang="zh">审稿中</span></span></li>
+<li data-n="7"><span><u>Zhu H.</u>#, Zhou X.#, Liu J., Lyu X., Wang H., Xu Z., Qu R., Wang Q., Gao W. Cross-wavelength quantum interference for quantum networks. <span class="tag" lang="en">under review</span><span class="tag" lang="zh">审稿中</span></span></li>
 </ol>
-<p class="note"><span lang="en">Grey text is a placeholder to be replaced with real details.</span><span lang="zh">灰色文字是占位，待替换为真实信息。</span></p>
+<h4><span lang="en">Collaborations</span><span lang="zh">合作论文</span></h4>
+<ol class="pubs">
+<li data-n="8"><span>Wang H., Qu R., Yang Z., Lyu X., <u>Zhu H.</u>, Xu Z., Cao L., Yang J., Gühne O., Gao W. Experimental high-dimensional quantum overlapping tomography. arXiv:2608.15795 (2026).</span></li>
+<li data-n="9"><span>Zou M., He Y.-M., Huang Y., …, <u>Zhu H.-T.</u>, …, Pan J.-W. Realization of an untrusted intermediate relay architecture using a quantum dot single-photon source. <i>Nature Physics</i> 21, 1670–1677 (2025).</span></li>
+<li data-n="10"><span>Liu H., Jiang C., <u>Zhu H.-T.</u>, …, Pan J.-W. Field test of twin-field quantum key distribution through sending-or-not-sending over 428 km. <i>Physical Review Letters</i> 126, 250502 (2021).</span></li>
+</ol>
+<p class="note"># <span lang="en">equal contribution</span><span lang="zh">共同第一作者</span></p>
 </div>
 </div></section>
 
-<section id="news"><div class="w">
-<h2><span lang="en">News</span><span lang="zh">动态</span></h2>
-<ul class="news">
-<li><time>2026-12</time><span lang="en">Characterising the 10 GHz polarization-encoded transmitter: bias points, decoy ratio and error floor.</span><span lang="zh">10 GHz 偏振编码发射端表征：偏置点、诱骗比与误码底噪。</span></li>
-<li class="ph"><time>YYYY-MM</time><span lang="en">Add your next item here.</span><span lang="zh">在这里添加下一条动态。</span></li>
+<section id="cv"><div class="w">
+<h2><span lang="en">Experience</span><span lang="zh">经历</span></h2>
+<div>
+<ul class="tl">
+<li><time>2024 –</time><span lang="en">Research Fellow, Nanyang Technological University, Singapore</span><span lang="zh">博士后研究员，新加坡南洋理工大学</span></li>
+<li><time>2018 – 2023</time><span lang="en">PhD in Quantum Information Physics, University of Science and Technology of China, Hefei</span><span lang="zh">理学博士（量子信息物理），中国科学技术大学，合肥</span></li>
+<li><time>2014 – 2018</time><span lang="en">BSc in Physics (elite program), Shandong University, Jinan</span><span lang="zh">理学学士（物理学基地班），山东大学，济南</span></li>
 </ul>
+<h4 style="margin-top:28px"><span lang="en">Honors and teaching</span><span lang="zh">荣誉与教学</span></h4>
+<ul class="tl">
+<li><time>2023</time><span lang="en">National Scholarship for Doctoral Students, Ministry of Education of China</span><span lang="zh">博士研究生国家奖学金，教育部</span></li>
+<li><time>2020 – 2021</time><span lang="en">Teaching assistant, Undergraduate Physics Lab: Quantum Key Distribution, USTC</span><span lang="zh">助教，大学物理实验：量子密钥分发，中国科学技术大学</span></li>
+</ul>
+</div>
 </div></section>
 
 <section id="contact"><div class="w">
 <h2><span lang="en">Contact</span><span lang="zh">联系</span></h2>
 <div>
-<p class="ph"><span lang="en">Email: name@institution.edu</span><span lang="zh">邮箱：name@institution.edu</span></p>
-<p class="ph"><span lang="en">Office address · Institution</span><span lang="zh">办公地址 · 单位</span></p>
+<p><span lang="en">Nanyang Technological University, Singapore</span><span lang="zh">新加坡南洋理工大学</span></p>
 </div>
 </div></section>
 
-<footer><div class="w">© 2026 Haotao Zhu</div></footer>
+<footer><div class="w">© 2026 Haotao Zhu 朱浩滔</div></footer>
 
 <script>
 {
